@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="WarSledge — Thrash Metal / Groove Metal. Som pesado, riffs marcantes e atitude sem concessões.">
+  <title>WarSledge — Official Website</title>
+  <style>
+    :root {
+      --bg: #090909;
+      --panel: #121212;
+      --panel2: #191919;
+      --text: #f2f0eb;
+      --muted: #a5a19a;
+      --red: #c51f25;
+      --red2: #ed3b32;
+      --line: rgba(255,255,255,.13);
+      --max: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: Arial, Helvetica, sans-serif; line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(var(--max), calc(100% - 44px)); margin: auto; }
+    .topbar {
+      position: absolute; z-index: 5; top: 0; left: 0; right: 0;
+      border-bottom: 1px solid rgba(255,255,255,.12);
+      background: linear-gradient(180deg, rgba(0,0,0,.8), transparent);
+    }
+    nav { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-weight: 1000; letter-spacing: .12em; font-size: 1.25rem; }
+    .brand span { color: var(--red2); }
+    .navlinks { display: flex; gap: 28px; align-items: center; color: #ddd; font-size: .78rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .navlinks a:hover { color: var(--red2); }
+    .menu { display: none; border: 1px solid var(--line); background: transparent; color: white; padding: 9px 12px; }
+    .hero {
+      min-height: 790px; display: grid; align-items: center; position: relative; overflow: hidden;
+      background:
+        linear-gradient(90deg, rgba(0,0,0,.96) 0%, rgba(0,0,0,.72) 48%, rgba(0,0,0,.35) 100%),
+        radial-gradient(ellipse at 75% 45%, rgba(197,31,37,.24), transparent 38%),
+        repeating-linear-gradient(135deg, #151515 0 2px, #0b0b0b 2px 7px);
+    }
+    .hero:after {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .18;
+      background: repeating-linear-gradient(0deg, transparent 0 5px, #fff 6px, transparent 7px);
+      mask-image: linear-gradient(90deg, transparent, black);
+    }
+    .hero-content { position: relative; z-index: 1; padding-top: 95px; max-width: 790px; }
+    .eyebrow { color: var(--red2); font-size: .76rem; letter-spacing: .28em; font-weight: 900; text-transform: uppercase; }
+    h1 {
+      margin: 14px 0 8px; font-size: clamp(4.2rem, 12vw, 9.5rem); line-height: .82;
+      letter-spacing: -.075em; font-weight: 1000; text-transform: uppercase;
+      text-shadow: 5px 5px 0 rgba(197,31,37,.25);
+    }
+    h1 span { color: var(--red); }
+    .hero p { max-width: 550px; color: #c6c2bc; font-size: 1.12rem; margin: 28px 0 34px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 13px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 49px;
+      padding: 0 22px; font-size: .76rem; letter-spacing: .13em; text-transform: uppercase;
+      font-weight: 900; border: 1px solid var(--red); transition: .2s;
+    }
+    .btn.primary { background: var(--red); }
+    .btn:hover { background: var(--red2); border-color: var(--red2); transform: translateY(-2px); }
+    .btn.ghost { border-color: rgba(255,255,255,.35); }
+    .hero-mark {
+      position: absolute; right: max(4vw, calc((100vw - var(--max))/2)); bottom: 9%;
+      width: min(34vw, 390px); aspect-ratio: 1; border: 1px solid rgba(197,31,37,.5);
+      transform: rotate(45deg); opacity: .42;
+    }
+    .hero-mark:before, .hero-mark:after { content:""; position:absolute; inset:12%; border:1px solid var(--red); }
+    .hero-mark:after { inset:27%; border-color: rgba(255,255,255,.35); }
+    section { padding: 105px 0; }
+    .section-head { display:flex; align-items:end; justify-content:space-between; gap:25px; margin-bottom:42px; }
+    .kicker { color:var(--red2); font-size:.72rem; letter-spacing:.24em; font-weight:900; text-transform:uppercase; }
+    h2 { margin:8px 0 0; font-size:clamp(2.3rem, 5vw, 4.2rem); line-height:.95; letter-spacing:-.055em; text-transform:uppercase; }
+    .section-head p { color:var(--muted); max-width:380px; margin:0; }
+    .about-grid { display:grid; grid-template-columns: 1.1fr .9fr; gap:60px; align-items:center; }
+    .about-copy { color:#c5c1ba; font-size:1.06rem; }
+    .about-copy strong { color:white; }
+    .stamp {
+      min-height:340px; display:grid; place-items:center; position:relative; overflow:hidden;
+      background: linear-gradient(145deg,#1b1b1b,#0d0d0d); border:1px solid var(--line);
+    }
+    .stamp:before { content:""; position:absolute; width:240px; height:240px; border:2px solid rgba(197,31,37,.65); transform:rotate(45deg); }
+    .stamp:after { content:""; position:absolute; width:180px; height:180px; border:1px solid rgba(255,255,255,.2); transform:rotate(45deg); }
+    .stamp strong { position:relative; z-index:1; text-align:center; font-size:clamp(2.5rem,6vw,5rem); line-height:.82; letter-spacing:-.08em; font-weight:1000; text-shadow:3px 3px var(--red); }
+    .sound { background:#101010; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+    .sound-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    .sound-card { background:var(--panel); border:1px solid var(--line); padding:28px; min-height:190px; }
+    .sound-card .num { color:var(--red2); font-weight:900; letter-spacing:.15em; font-size:.75rem; }
+    .sound-card h3 { margin:23px 0 8px; text-transform:uppercase; font-size:1.3rem; }
+    .sound-card p { margin:0; color:var(--muted); font-size:.94rem; }
+    .music-grid { display:grid; grid-template-columns: .85fr 1.15fr; gap:50px; align-items:start; }
+    .release-art {
+      aspect-ratio:1; display:grid; place-items:center; text-align:center; padding:25px;
+      background: radial-gradient(circle at 50% 45%, #5b1114, #1b0809 42%, #090909 75%);
+      border:1px solid rgba(197,31,37,.55); position:relative; overflow:hidden;
+    }
+    .release-art:before { content:""; position:absolute; inset:9%; border:1px solid rgba(255,255,255,.24); transform:rotate(45deg); }
+    .release-art strong { font-size:clamp(2.5rem,6vw,5.5rem); font-weight:1000; letter-spacing:-.08em; line-height:.82; text-shadow:4px 4px #000; }
+    .release-info { padding-top:15px; }
+    .release-info p { color:var(--muted); }
+    .placeholder { border:1px dashed rgba(255,255,255,.25); padding:20px; color:#aaa; margin-top:25px; font-size:.9rem; }
+    .shows { background:#101010; border-block:1px solid var(--line); }
+    .show-row { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:23px 0; border-bottom:1px solid var(--line); }
+    .show-row strong { display:block; text-transform:uppercase; font-size:1.05rem; }
+    .show-row span { color:var(--muted); font-size:.9rem; }
+    .show-row .tba { color:var(--red2); font-size:.72rem; letter-spacing:.15em; font-weight:900; }
+    .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:50px; }
+    .contact-copy p { color:var(--muted); max-width:480px; }
+    .socials { display:flex; flex-wrap:wrap; gap:12px; margin-top:25px; }
+    .socials a { border:1px solid var(--line); padding:12px 16px; font-size:.78rem; text-transform:uppercase; letter-spacing:.1em; font-weight:800; }
+    .socials a:hover { border-color:var(--red); color:var(--red2); }
+    .contact-panel { background:var(--panel); padding:30px; border:1px solid var(--line); }
+    .contact-panel small { color:var(--red2); letter-spacing:.18em; font-weight:900; }
+    .contact-panel h3 { font-size:1.7rem; margin:10px 0; text-transform:uppercase; }
+    .contact-panel p { color:var(--muted); }
+    footer { padding:28px 0; border-top:1px solid var(--line); color:#777; font-size:.78rem; }
+    footer .wrap { display:flex; justify-content:space-between; gap:15px; flex-wrap:wrap; }
+    @media (max-width:760px) {
+      .wrap { width:min(100% - 32px, var(--max)); }
+      nav { min-height:70px; }
+      .menu { display:block; }
+      .navlinks { display:none; position:absolute; top:70px; left:0; right:0; padding:22px; background:#101010; border-bottom:1px solid var(--line); flex-direction:column; align-items:flex-start; }
+      .navlinks.open { display:flex; }
+      .hero { min-height:690px; }
+      .hero-mark { width:45vw; right:-8vw; bottom:8%; }
+      section { padding:75px 0; }
+      .section-head { display:block; }
+      .section-head p { margin-top:18px; }
+      .about-grid, .music-grid, .contact-grid { grid-template-columns:1fr; gap:30px; }
+      .sound-grid { grid-template-columns:1fr; }
+      .stamp { min-height:260px; }
+      .show-row { align-items:flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="wrap">
+      <a class="brand" href="#inicio">WAR<span>SLEDGE</span></a>
+      <button class="menu" id="menuBtn" aria-label="Abrir menu" aria-expanded="false">MENU ☰</button>
+      <div class="navlinks" id="navLinks">
+        <a href="#banda">A banda</a><a href="#som">O som</a><a href="#musica">Música</a><a href="#shows">Shows</a><a href="#contato">Contato</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="wrap hero-content">
+        <div class="eyebrow">Thrash Metal / Groove Metal</div>
+        <h1>War<span>Sledge</span></h1>
+        <p>Riffs pesados. Groove esmagador. Sem concessões. O som da WarSledge chega para deixar sua marca.</p>
+        <div class="actions">
+          <a class="btn primary" href="#musica">Ouça a banda</a>
+          <a class="btn ghost" href="#contato">Entre em contato</a>
+        </div>
+      </div>
+      <div class="hero-mark" aria-hidden="true"></div>
+    </section>
+
+    <section id="banda">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="kicker">Quem somos</div><h2>Feitos de<br>peso e atitude.</h2></div>
+          <p>Uma identidade construída em torno de riffs fortes, energia crua e presença de palco.</p>
+        </div>
+        <div class="about-grid">
+          <div class="about-copy">
+            <p><strong>WarSledge</strong> é uma banda de Thrash Metal e Groove Metal com uma proposta direta: música pesada, agressiva e memorável.</p>
+            <p>Inspirada pela força dos grandes nomes do metal, a banda busca unir velocidade, peso e grooves marcantes em uma sonoridade própria.</p>
+            <p><em>Mais peso. Mais groove. Um novo nível.</em></p>
+          </div>
+          <div class="stamp"><strong>WAR<br>SLEDGE</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sound" id="som">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="kicker">Nossa identidade</div><h2>O som da<br>WarSledge.</h2></div>
+          <p>Uma combinação de elementos clássicos do metal extremo com uma pegada própria.</p>
+        </div>
+        <div class="sound-grid">
+          <article class="sound-card"><div class="num">01 / VELOCIDADE</div><h3>Thrash Metal</h3><p>Riffs rápidos, precisão e intensidade do começo ao fim.</p></article>
+          <article class="sound-card"><div class="num">02 / PESO</div><h3>Groove Metal</h3><p>Ritmos marcantes, peso concentrado e riffs que ficam na cabeça.</p></article>
+          <article class="sound-card"><div class="num">03 / ATITUDE</div><h3>Identidade própria</h3><p>Uma sonoridade em construção, com personalidade e energia.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="musica">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="kicker">Som e lançamentos</div><h2>Volume no<br>máximo.</h2></div>
+          <p>Em breve: lançamentos, singles, vídeos e novidades oficiais.</p>
+        </div>
+        <div class="music-grid">
+          <div class="release-art"><strong>WAR<br>SLEDGE</strong></div>
+          <div class="release-info">
+            <div class="kicker">Próximo lançamento</div>
+            <h3 style="font-size:2rem;text-transform:uppercase;margin:8px 0;">A próxima pancada começa aqui.</h3>
+            <p>Este espaço será atualizado com a música mais recente da banda assim que o lançamento estiver disponível.</p>
+            <div class="placeholder">ÁREA RESERVADA PARA PLAYER / LINK DO SPOTIFY / YOUTUBE</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="shows" id="shows">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="kicker">Ao vivo</div><h2>Próximos<br>shows.</h2></div>
+          <p>Datas e apresentações oficiais da WarSledge.</p>
+        </div>
+        <div class="show-row"><div><strong>Novas datas em breve</strong><span>As próximas apresentações serão anunciadas aqui.</span></div><div class="tba">EM BREVE</div></div>
+        <div class="show-row"><div><strong>Quer levar a WarSledge para seu evento?</strong><span>Fale com a banda para consultar disponibilidade.</span></div><a class="btn ghost" href="#contato">Booking</a></div>
+      </div>
+    </section>
+
+    <section id="contato">
+      <div class="wrap">
+        <div class="contact-grid">
+          <div class="contact-copy">
+            <div class="kicker">Conecte-se</div>
+            <h2>O barulho<br>não para.</h2>
+            <p>Acompanhe a WarSledge nas redes, fique por dentro dos lançamentos e entre em contato para shows e parcerias.</p>
+            <div class="socials">
+              <!-- Substitua os # pelos links oficiais da banda -->
+              <a href="#" aria-label="Instagram">Instagram</a>
+              <a href="#" aria-label="YouTube">YouTube</a>
+              <a href="#" aria-label="Spotify">Spotify</a>
+            </div>
+          </div>
+          <div class="contact-panel">
+            <small>BOOKING / CONTATO</small>
+            <h3>Vamos fazer barulho?</h3>
+            <p>Para shows, eventos, imprensa e outras informações:</p>
+            <a class="btn primary" href="mailto:contato@warsledge.com">Enviar e-mail</a>
+            <p style="font-size:.78rem;margin-top:18px;">Troque este endereço pelo e-mail oficial da banda antes de publicar.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap"><span>© <span id="year"></span> WAR SLEDGE. TODOS OS DIREITOS RESERVADOS.</span><span>THRASH METAL / GROOVE METAL</span></div></footer>
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
